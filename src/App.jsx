@@ -21,14 +21,23 @@ function App() {
   const today = new Date();
   const days = ["SUN",  "MON", "TUE", "WED", "THU", "FRI", "SAT"];
   const hours = [
-    "Closed",
-    "10:00 am — 3:00 pm", 
-    "10:00 am — 3:00 pm",
-    "10:00 am — 3:00 pm",
-    "10:00 am — 3:00 pm",
-    "11:00 am — 3:00 pm",
-    "Closed"
+    "Temporarily Closed",
+    "Temporarily Closed",
+    "Temporarily Closed",
+    "Temporarily Closed",
+    "Temporarily Closed",
+    "Temporarily Closed",
+    "Temporarily Closed",
   ]
+  // const hours = [
+  //   "Closed",
+  //   "10:00 am — 3:00 pm", 
+  //   "10:00 am — 3:00 pm",
+  //   "10:00 am — 3:00 pm",
+  //   "10:00 am — 3:00 pm",
+  //   "11:00 am — 3:00 pm",
+  //   "Closed"
+  // ]
 
   // PDF
   const [currPage, setCurrPage] = useState(1);
@@ -48,6 +57,13 @@ function App() {
         </p>
         {/* logo */}
         <img src={Logo}/>
+      </div>
+
+      {/* TEMPORARILY CLOSED MESSAGE */}
+      <div classname="w-full flex flex-row">
+        <p className={`w-full bg-roses-red py-5 italic font-bold text-white xl:px-15 lg:px-0 md:px-30 sm:px-20 px-10 xl:text-[40px] xl:leading-12 lg:text-[40px] lg:leading-12 md:text-[40px] md:leading-12 text-[30px] leading-10`}>
+          WE ARE MOVING AND PLAN TO REOPEN IN JANUARY
+        </p>
       </div>
 
       {/* MENU */}
@@ -128,14 +144,15 @@ function App() {
 
           {/* contact */}
           <div className='flex flex-col mb-7'>
-            <p className='text-left font-bold text-roses-green text-xl pb-2'>ROSE'S HOME COOKIN'</p>
-            <p className='text-left'>53 Stiles Road, Salem, NH, USA</p>
+            <p className='text-left font-bold text-roses-green text-xl pb-1'>ROSE'S HOME COOKIN'</p>
             <a className='flex flex-row items-center gap-x-2' href={`tel:${6034581939}`}>
               <p className='text-left text-roses-red'>(603) 458-1939</p>
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill={colors.rosesRed} className="size-4">
                 <path fillRule="evenodd" d="m3.855 7.286 1.067-.534a1 1 0 0 0 .542-1.046l-.44-2.858A1 1 0 0 0 4.036 2H3a1 1 0 0 0-1 1v2c0 .709.082 1.4.238 2.062a9.012 9.012 0 0 0 6.7 6.7A9.024 9.024 0 0 0 11 14h2a1 1 0 0 0 1-1v-1.036a1 1 0 0 0-.848-.988l-2.858-.44a1 1 0 0 0-1.046.542l-.534 1.067a7.52 7.52 0 0 1-4.86-4.859Z" clipRule="evenodd" />
               </svg>
             </a>
+            <p className='text-left font-bold pt-4'>OUR NEW LOCATION</p>
+            <p className='text-left'>23 Stiles Road, Salem, NH, USA</p>
           </div>
 
           {/* Hours Header */}
@@ -185,7 +202,7 @@ function App() {
             style={{ border: 0 }}
             loading="lazy"
             allowFullScreen
-            src="https://maps.google.com/maps?q=53%20Stiles%20Rd,%20Salem,%20NH%2003079&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            src="https://maps.google.com/maps?q=Rose's%20Home%20Cookin',%2023%20Stiles%20Rd,%20Salem,%20NH%2003079&t=&z=15&ie=UTF8&iwloc=&output=embed"
           />
         </div>
       </div>
