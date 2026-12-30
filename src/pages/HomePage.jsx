@@ -59,7 +59,7 @@ function HomePage() {
       </div>
 
       {/* TEMPORARILY CLOSED MESSAGE */}
-      <div classname="w-full flex flex-row">
+      <div className="w-full flex flex-row">
         <p className={`w-full bg-roses-red py-5 italic font-bold text-white xl:px-15 lg:px-0 md:px-30 sm:px-20 px-10 xl:text-[40px] xl:leading-12 lg:text-[40px] lg:leading-12 md:text-[40px] md:leading-12 text-[30px] leading-10`}>
           WE ARE MOVING AND PLAN TO REOPEN IN JANUARY
         </p>
