@@ -7,7 +7,7 @@ function App() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
-      <Route path="/reservations" component={ReservationPage} />
+      {/* <Route path="/reservations" component={ReservationPage} /> */}
       <Route>{() => <HomePage />}</Route>
     </Switch>
   )
