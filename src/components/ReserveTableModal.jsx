@@ -17,6 +17,19 @@ function formatCountdown(remainingMs) {
   return `${minutes}:${seconds}`
 }
 
+function createHoldToken() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const bytes = new Uint8Array(16)
+    crypto.getRandomValues(bytes)
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
+  }
+  // last-resort fallback for insecure local-IP dev contexts
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`
+}
+
 
 ///////////////////////////////// REACT MODAL /////////////////////////////////
 
@@ -206,7 +219,7 @@ function ReserveTableModal({
     }
 
     // registers this hold token before the request so onSnapshot ignores our own hold
-    const holdToken = crypto.randomUUID()
+    const holdToken = createHoldToken()
     onHoldStart?.(holdToken)
 
     // compiles the guest's reservation info
@@ -291,7 +304,7 @@ function ReserveTableModal({
   //////////////////////////////////// JSX ////////////////////////////////////
 
   return (
-    <div className='fixed inset-0 z-50 flex justify-center items-center w-screen h-screen'>
+    <div className='fixed inset-0 z-50 flex justify-center items-center w-full h-full'>
 
       {/* BG OVERLAY */}
       <button
@@ -301,7 +314,7 @@ function ReserveTableModal({
       />
 
       {/* MODAL CONTENT */}
-      <div className={`relative z-50 bg-white mx-4 sm:mx-10 w-full ${checkoutUrl ? 'max-w-xl' : 'max-w-75 sm:max-w-100'} rounded-xl overflow-hidden`}>
+      <div className={`relative z-50 bg-white mx-4 sm:mx-10 w-full ${checkoutUrl ? 'max-w-85 sm:max-w-100 md:max-w-115' : 'max-w-75 sm:max-w-100'} rounded-xl overflow-hidden`}>
         {holdExpired ? (
           // error message once the hold expires, as the iframe is already removed
           <div className='flex flex-col items-center gap-y-4 p-6 text-center'>
@@ -326,11 +339,11 @@ function ReserveTableModal({
             </button>
           </div>
         
-      ) : checkoutUrl ? (
+        ) : checkoutUrl ? (
           // embedded MX Merchant payment view with live countdown
-          <div className='flex flex-col p-4 sm:p-5 gap-y-3'>
+          <div className='flex flex-col justify-center items-center p-4 sm:p-5 gap-y-3'>
             {/* header */}
-            <div className='flex items-center justify-between gap-x-3 border-b border-zinc-200 pb-3'>
+            <div className='flex flex-col w-full px-5 sm:flex-row items-center justify-between gap-3 border-b border-zinc-200 pb-3 shrink-0'>
               <div>
                 <p className='font-bold text-base text-zinc-900'>
                   COMPLETE PAYMENT
@@ -342,18 +355,20 @@ function ReserveTableModal({
               <button
                 type="button"
                 onClick={cancelAndClose}
-                className='text-xs font-bold text-zinc-700 hover:text-roses-red border border-zinc-300 rounded-lg px-3 py-1.5 cursor-pointer'
+                className='text-xs font-bold text-zinc-700 hover:text-roses-red border border-zinc-300 rounded-lg px-3 py-1.5 cursor-pointer shrink-0'
               >
                 CANCEL & RELEASE
               </button>
             </div>
 
             {/* payment page content */}
-            <iframe
-              src={checkoutUrl}
-              title="MX Merchant Payment Checkout"
-              className='w-full h-135 border-0 rounded-lg bg-zinc-50 zoom-100'
-            />
+            <div className="relative w-full h-108 sm:h-121.5 md:h-135 overflow-hidden">
+              <iframe
+                src={checkoutUrl}
+                title="MX Merchant Payment Checkout"
+                className="w-[125%] h-135 origin-top-left scale-80 sm:w-[111.11%] sm:scale-90 md:w-full md:scale-100 border-0"
+              />
+            </div>
           </div>
 
         ) : (
