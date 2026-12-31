@@ -11,7 +11,7 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 import Instagram from '../assets/instagram-logo.png'
 import Facebook from '../assets/facebook-logo.png'
 import Logo from '../assets/roses-logo-rect.png'
-import Menu from '../assets/Menu_07-26.pdf'
+import Menu from '../assets/Menu_01-27.pdf'
 
 function HomePage() {
 
@@ -34,7 +34,7 @@ function HomePage() {
   //   "10:00 am — 3:00 pm",
   //   "10:00 am — 3:00 pm",
   //   "10:00 am — 3:00 pm",
-  //   "11:00 am — 3:00 pm",
+  //   "10:00 am — 3:00 pm",
   //   "Closed"
   // ]
 
@@ -61,7 +61,7 @@ function HomePage() {
       {/* TEMPORARILY CLOSED MESSAGE */}
       <div className="w-full flex flex-row">
         <p className={`w-full bg-roses-red py-5 italic font-bold text-white xl:px-15 lg:px-0 md:px-30 sm:px-20 px-10 xl:text-[40px] xl:leading-12 lg:text-[40px] lg:leading-12 md:text-[40px] md:leading-12 text-[30px] leading-10`}>
-          WE ARE MOVING AND PLAN TO REOPEN IN JANUARY
+          WE ARE MOVING AND WILL REOPEN ON 1/6/27
         </p>
       </div>
 
@@ -78,7 +78,7 @@ function HomePage() {
         {/* download */}
         <a 
           href={Menu} 
-          download="Menu_07-26.pdf" 
+          download="Roses-Home-Cookin_Menu_01-27.pdf" 
           className='flex flex-row gap-x-1 justify-center items-center'
         >
           <p className='text-sm text-roses-red'>Download PDF</p>
@@ -89,7 +89,7 @@ function HomePage() {
         </a>
 
         {/* view */}
-        <div className="flex h-full justify-center items-center overflow-hidden">
+        <div className="flex flex-col h-full justify-center items-center overflow-hidden">
           <Document file={Menu} onLoadSuccess={onDocumentLoadSuccess}>
             <Page 
               pageNumber={currPage} 
@@ -98,6 +98,7 @@ function HomePage() {
               className="border-3 border-taupe-200 [&>canvas]:max-w-full! [&>canvas]:h-auto!"
             />
           </Document>
+          <p className='italic text-[11px] text-roses-green'>Prices do not include NH meals tax.</p>
         </div>
 
         {/* pages */}
